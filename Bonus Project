@@ -1,0 +1,16 @@
+import time
+user_input = input("Insert time to count down (h:m:s): ")
+time_parts = user_input.split(':')
+hours = int(time_parts[0])
+minutes = int(time_parts[1])
+seconds = int(time_parts[2])
+total_seconds = (hours * 3600) + (minutes * 60) + seconds
+while total_seconds >= 0:
+    current_h = total_seconds // 3600
+    leftover_sec = total_seconds % 3600
+    current_m = leftover_sec // 60
+    current_s = leftover_sec % 60
+    print(f"{current_h:02}:{current_m:02}:{current_s:02}")
+    time.sleep(1)
+    total_seconds = total_seconds - 1
+print("Time’s up!")
